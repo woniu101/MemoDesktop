@@ -1,0 +1,62 @@
+# Build directories
+/build/
+/cmake-build-*/
+/out/
+/bin/
+
+# CMake generated files
+/CMakeCache.txt
+/CMakeFiles/
+/cmake_install.cmake
+/compile_commands.json
+/Makefile
+/Testing/
+/CTestTestfile.cmake
+/install_manifest.txt
+/_deps/
+
+# Generated translations
+*.qm
+
+# IDE files
+/.idea/
+/.vs/
+.vscode/
+*.user
+*.suo
+*.VC.db
+*.VC.VC.opendb
+*.opensdf
+*.sdf
+
+# CLion / Qt Creator
+*.pro.user
+*.pro.user.*
+*.qbs.user
+*.autosave
+.qtc_clangd/
+
+# MSVC build artifacts
+*.obj
+*.pdb
+*.ilk
+*.idb
+*.pch
+*.ipch
+*.tlog
+*.lastbuildstate
+*.recipe
+*.log
+*.tmp
+*.cache
+*.dll
+*.exe
+*.lib
+*.exp
+
+# Runtime data
+/data/
+
+# OS files
+.DS_Store
+Thumbs.db
