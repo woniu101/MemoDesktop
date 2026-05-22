@@ -538,23 +538,23 @@ NoteWindow::NoteWindow(NoteData stNote, NoteRepository* pNoteRepository, QWidget
     , m_stNote(std::move(stNote))
     , m_pNoteRepository(pNoteRepository)
 {
-    if (m_stNote.m_nWindowWidth < 376)
+    if (m_stNote.nWindowWidth < 376)
     {
-        m_stNote.m_nWindowWidth = 384;
+        m_stNote.nWindowWidth = 384;
     }
 
-    if (m_stNote.m_nWindowHeight < 520)
+    if (m_stNote.nWindowHeight < 520)
     {
-        m_stNote.m_nWindowHeight = 560;
+        m_stNote.nWindowHeight = 560;
     }
 
     initializeUi();
     applyTheme();
     updateWordCount();
-    move(m_stNote.m_nWindowX, m_stNote.m_nWindowY);
-    resize(m_stNote.m_nWindowWidth, m_stNote.m_nWindowHeight);
+    move(m_stNote.nWindowX, m_stNote.nWindowY);
+    resize(m_stNote.nWindowWidth, m_stNote.nWindowHeight);
     const QRect rectCurrent = geometry();
-    setWindowFlag(Qt::WindowStaysOnTopHint, m_stNote.m_bPinned);
+    setWindowFlag(Qt::WindowStaysOnTopHint, m_stNote.bPinned);
     show();
     setGeometry(rectCurrent);
 }
@@ -665,8 +665,8 @@ void NoteWindow::moveEvent(QMoveEvent* pEvent)
 
     if (!isMinimized())
     {
-        m_stNote.m_nWindowX = x();
-        m_stNote.m_nWindowY = y();
+        m_stNote.nWindowX = x();
+        m_stNote.nWindowY = y();
         scheduleSave();
     }
 }
@@ -675,8 +675,8 @@ void NoteWindow::resizeEvent(QResizeEvent* pEvent)
 {
     QWidget::resizeEvent(pEvent);
 
-    m_stNote.m_nWindowWidth = width();
-    m_stNote.m_nWindowHeight = height();
+    m_stNote.nWindowWidth = width();
+    m_stNote.nWindowHeight = height();
     scheduleSave();
 }
 
@@ -809,9 +809,9 @@ void NoteWindow::onSaveTimeout()
 
 void NoteWindow::onTogglePinClicked()
 {
-    m_stNote.m_bPinned = !m_stNote.m_bPinned;
+    m_stNote.bPinned = !m_stNote.bPinned;
     const QRect rectCurrent = geometry();
-    setWindowFlag(Qt::WindowStaysOnTopHint, m_stNote.m_bPinned);
+    setWindowFlag(Qt::WindowStaysOnTopHint, m_stNote.bPinned);
     show();
     setGeometry(rectCurrent);
     applyTheme();
@@ -1081,7 +1081,7 @@ void NoteWindow::applyTheme()
         QColor(0, 0, 0, m_stNote.strThemeId == QStringLiteral("dark") ? 18 : 8),
         QColor(stTheme.strAccentColor)
     );
-    static_cast<PaintedIconButton*>(m_pPinButton)->setAccentActive(m_stNote.m_bPinned);
+    static_cast<PaintedIconButton*>(m_pPinButton)->setAccentActive(m_stNote.bPinned);
     static_cast<PaintedIconButton*>(m_pNewNoteButton)->setTheme(
         QColor(stTheme.strMutedTextColor),
         QColor(0, 0, 0, m_stNote.strThemeId == QStringLiteral("dark") ? 18 : 8),
@@ -2018,11 +2018,11 @@ void NoteWindow::persistAndEmit()
 {
     m_stNote.strContentHtml = m_pEditor->document()->toHtml();
     m_stNote.strPlainText = m_pEditor->toPlainText();
-    m_stNote.m_nWindowX = x();
-    m_stNote.m_nWindowY = y();
-    m_stNote.m_nWindowWidth = width();
-    m_stNote.m_nWindowHeight = height();
-    m_stNote.m_nUpdatedAt = currentTimestampMs();
+    m_stNote.nWindowX = x();
+    m_stNote.nWindowY = y();
+    m_stNote.nWindowWidth = width();
+    m_stNote.nWindowHeight = height();
+    m_stNote.nUpdatedAt = currentTimestampMs();
     emit sigNoteChanged(m_stNote);
 }
 

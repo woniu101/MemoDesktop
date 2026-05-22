@@ -33,15 +33,15 @@ QJsonObject noteToJson(const NoteData& stNote)
     jsonObject.insert(QStringLiteral("customMutedTextColor"), stNote.strCustomMutedTextColor);
     jsonObject.insert(QStringLiteral("customBorderColor"), stNote.strCustomBorderColor);
     jsonObject.insert(QStringLiteral("customAccentColor"), stNote.strCustomAccentColor);
-    jsonObject.insert(QStringLiteral("pinned"), stNote.m_bPinned);
-    jsonObject.insert(QStringLiteral("deleted"), stNote.m_bDeleted);
-    jsonObject.insert(QStringLiteral("windowX"), stNote.m_nWindowX);
-    jsonObject.insert(QStringLiteral("windowY"), stNote.m_nWindowY);
-    jsonObject.insert(QStringLiteral("windowWidth"), stNote.m_nWindowWidth);
-    jsonObject.insert(QStringLiteral("windowHeight"), stNote.m_nWindowHeight);
-    jsonObject.insert(QStringLiteral("createdAt"), QString::number(stNote.m_nCreatedAt));
-    jsonObject.insert(QStringLiteral("updatedAt"), QString::number(stNote.m_nUpdatedAt));
-    jsonObject.insert(QStringLiteral("deletedAt"), QString::number(stNote.m_nDeletedAt));
+    jsonObject.insert(QStringLiteral("pinned"), stNote.bPinned);
+    jsonObject.insert(QStringLiteral("deleted"), stNote.bDeleted);
+    jsonObject.insert(QStringLiteral("windowX"), stNote.nWindowX);
+    jsonObject.insert(QStringLiteral("windowY"), stNote.nWindowY);
+    jsonObject.insert(QStringLiteral("windowWidth"), stNote.nWindowWidth);
+    jsonObject.insert(QStringLiteral("windowHeight"), stNote.nWindowHeight);
+    jsonObject.insert(QStringLiteral("createdAt"), QString::number(stNote.nCreatedAt));
+    jsonObject.insert(QStringLiteral("updatedAt"), QString::number(stNote.nUpdatedAt));
+    jsonObject.insert(QStringLiteral("deletedAt"), QString::number(stNote.nDeletedAt));
     return jsonObject;
 }
 
@@ -60,15 +60,15 @@ NoteData jsonToNote(const QJsonObject& jsonObject)
     stNote.strCustomMutedTextColor = jsonObject.value(QStringLiteral("customMutedTextColor")).toString();
     stNote.strCustomBorderColor = jsonObject.value(QStringLiteral("customBorderColor")).toString();
     stNote.strCustomAccentColor = jsonObject.value(QStringLiteral("customAccentColor")).toString();
-    stNote.m_bPinned = jsonObject.value(QStringLiteral("pinned")).toBool(false);
-    stNote.m_bDeleted = jsonObject.value(QStringLiteral("deleted")).toBool(false);
-    stNote.m_nWindowX = jsonObject.value(QStringLiteral("windowX")).toInt(100);
-    stNote.m_nWindowY = jsonObject.value(QStringLiteral("windowY")).toInt(100);
-    stNote.m_nWindowWidth = jsonObject.value(QStringLiteral("windowWidth")).toInt(360);
-    stNote.m_nWindowHeight = jsonObject.value(QStringLiteral("windowHeight")).toInt(460);
-    stNote.m_nCreatedAt = jsonObject.value(QStringLiteral("createdAt")).toString().toLongLong();
-    stNote.m_nUpdatedAt = jsonObject.value(QStringLiteral("updatedAt")).toString().toLongLong();
-    stNote.m_nDeletedAt = jsonObject.value(QStringLiteral("deletedAt")).toString().toLongLong();
+    stNote.bPinned = jsonObject.value(QStringLiteral("pinned")).toBool(false);
+    stNote.bDeleted = jsonObject.value(QStringLiteral("deleted")).toBool(false);
+    stNote.nWindowX = jsonObject.value(QStringLiteral("windowX")).toInt(100);
+    stNote.nWindowY = jsonObject.value(QStringLiteral("windowY")).toInt(100);
+    stNote.nWindowWidth = jsonObject.value(QStringLiteral("windowWidth")).toInt(360);
+    stNote.nWindowHeight = jsonObject.value(QStringLiteral("windowHeight")).toInt(460);
+    stNote.nCreatedAt = jsonObject.value(QStringLiteral("createdAt")).toString().toLongLong();
+    stNote.nUpdatedAt = jsonObject.value(QStringLiteral("updatedAt")).toString().toLongLong();
+    stNote.nDeletedAt = jsonObject.value(QStringLiteral("deletedAt")).toString().toLongLong();
     return stNote;
 }
 }
@@ -84,7 +84,7 @@ NoteDataList NoteRepository::getActiveNotes() const
     NoteDataList vecNotes;
     for (const NoteData& stNote : m_vecNotes)
     {
-        if (!stNote.m_bDeleted)
+        if (!stNote.bDeleted)
         {
             vecNotes.append(stNote);
         }
@@ -98,7 +98,7 @@ NoteDataList NoteRepository::getDeletedNotes() const
     NoteDataList vecNotes;
     for (const NoteData& stNote : m_vecNotes)
     {
-        if (stNote.m_bDeleted)
+        if (stNote.bDeleted)
         {
             vecNotes.append(stNote);
         }
@@ -125,12 +125,12 @@ bool NoteRepository::upsertNote(NoteData stNote)
         stNote.strId = createUuidString();
     }
 
-    if (stNote.m_nCreatedAt <= 0)
+    if (stNote.nCreatedAt <= 0)
     {
-        stNote.m_nCreatedAt = currentTimestampMs();
+        stNote.nCreatedAt = currentTimestampMs();
     }
 
-    stNote.m_nUpdatedAt = currentTimestampMs();
+    stNote.nUpdatedAt = currentTimestampMs();
 
     const int nIndex = findNoteIndex(stNote.strId);
     if (nIndex >= 0)
@@ -153,9 +153,9 @@ bool NoteRepository::moveToRecycleBin(const QString& strNoteId)
         return false;
     }
 
-    m_vecNotes[nIndex].m_bDeleted = true;
-    m_vecNotes[nIndex].m_nDeletedAt = currentTimestampMs();
-    m_vecNotes[nIndex].m_nUpdatedAt = m_vecNotes[nIndex].m_nDeletedAt;
+    m_vecNotes[nIndex].bDeleted = true;
+    m_vecNotes[nIndex].nDeletedAt = currentTimestampMs();
+    m_vecNotes[nIndex].nUpdatedAt = m_vecNotes[nIndex].nDeletedAt;
     return persistNotes();
 }
 
@@ -167,9 +167,9 @@ bool NoteRepository::restoreFromRecycleBin(const QString& strNoteId)
         return false;
     }
 
-    m_vecNotes[nIndex].m_bDeleted = false;
-    m_vecNotes[nIndex].m_nDeletedAt = 0;
-    m_vecNotes[nIndex].m_nUpdatedAt = currentTimestampMs();
+    m_vecNotes[nIndex].bDeleted = false;
+    m_vecNotes[nIndex].nDeletedAt = 0;
+    m_vecNotes[nIndex].nUpdatedAt = currentTimestampMs();
     return persistNotes();
 }
 

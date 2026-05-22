@@ -28,15 +28,15 @@ struct NoteData
     QString strCustomMutedTextColor;
     QString strCustomBorderColor;
     QString strCustomAccentColor;
-    bool m_bPinned = false;
-    bool m_bDeleted = false;
-    int m_nWindowX = 0;
-    int m_nWindowY = 0;
-    int m_nWindowWidth = 384;
-    int m_nWindowHeight = 560;
-    qint64 m_nCreatedAt = 0;
-    qint64 m_nUpdatedAt = 0;
-    qint64 m_nDeletedAt = 0;
+    bool bPinned = false;
+    bool bDeleted = false;
+    int nWindowX = 0;
+    int nWindowY = 0;
+    int nWindowWidth = 384;
+    int nWindowHeight = 560;
+    qint64 nCreatedAt = 0;
+    qint64 nUpdatedAt = 0;
+    qint64 nDeletedAt = 0;
 };
 
 inline qint64 currentTimestampMs()
@@ -62,10 +62,10 @@ inline NoteData createDefaultNote()
     NoteData stNote;
     stNote.strTitle = defaultNoteTitle();
     stNote.strThemeId = QStringLiteral("warm");
-    stNote.m_nWindowWidth = 384;
-    stNote.m_nWindowHeight = 560;
-    stNote.m_nCreatedAt = currentTimestampMs();
-    stNote.m_nUpdatedAt = stNote.m_nCreatedAt;
+    stNote.nWindowWidth = 384;
+    stNote.nWindowHeight = 560;
+    stNote.nCreatedAt = currentTimestampMs();
+    stNote.nUpdatedAt = stNote.nCreatedAt;
     return stNote;
 }
 

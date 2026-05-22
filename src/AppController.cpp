@@ -674,19 +674,19 @@ void AppController::createOrShowNote(NoteData stNote, bool bActivateWindow)
         stNote.strId = createUuidString();
     }
 
-    if (stNote.m_nCreatedAt <= 0)
+    if (stNote.nCreatedAt <= 0)
     {
-        stNote.m_nCreatedAt = currentTimestampMs();
+        stNote.nCreatedAt = currentTimestampMs();
     }
 
-    if (stNote.m_nWindowWidth <= 0)
+    if (stNote.nWindowWidth <= 0)
     {
-        stNote.m_nWindowWidth = 384;
+        stNote.nWindowWidth = 384;
     }
 
-    if (stNote.m_nWindowHeight <= 0)
+    if (stNote.nWindowHeight <= 0)
     {
-        stNote.m_nWindowHeight = 560;
+        stNote.nWindowHeight = 560;
     }
 
     if (m_mapNoteWindows.contains(stNote.strId))
@@ -736,8 +736,8 @@ NoteData AppController::buildNewNote() const
     if (!listScreens.isEmpty())
     {
         const QRect rectAvailable = listScreens.first()->availableGeometry();
-        stNote.m_nWindowX = rectAvailable.x() + 80 + (m_mapNoteWindows.size() % 6) * 36;
-        stNote.m_nWindowY = rectAvailable.y() + 80 + (m_mapNoteWindows.size() % 6) * 28;
+        stNote.nWindowX = rectAvailable.x() + 80 + (m_mapNoteWindows.size() % 6) * 36;
+        stNote.nWindowY = rectAvailable.y() + 80 + (m_mapNoteWindows.size() % 6) * 28;
     }
 
     return stNote;

@@ -219,8 +219,8 @@ void RecycleBinDialog::refreshNotes(const NoteDataList& vecNotes)
     for (const NoteData& stNote : vecNotes)
     {
         const QString strPreview = stNote.strPlainText.left(30).replace(QLatin1Char('\n'), QLatin1Char(' '));
-        const QString strDeletedTime = stNote.m_nDeletedAt > 0
-            ? QDateTime::fromMSecsSinceEpoch(stNote.m_nDeletedAt).toString(QStringLiteral("yyyy-MM-dd hh:mm"))
+        const QString strDeletedTime = stNote.nDeletedAt > 0
+            ? QDateTime::fromMSecsSinceEpoch(stNote.nDeletedAt).toString(QStringLiteral("yyyy-MM-dd hh:mm"))
             : QStringLiteral("--");
 
         QListWidgetItem* pItem = new QListWidgetItem(

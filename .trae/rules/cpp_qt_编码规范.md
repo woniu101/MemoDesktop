@@ -57,6 +57,7 @@ if (isReady)
 ### 4. 变量命名【强制】
 
 - 成员变量：`m_` 前缀。
+- 结构体字段默认不使用 `m_` 前缀；面向数据承载的 `struct` 保持轻量，直接使用类型语义前缀命名，如 `bPinned`、`nWindowWidth`、`strTitle`。
 - 静态变量：`s_` 前缀。
 - 全局变量：`g_` 前缀，原则上尽量少用。
 - 局部变量：小驼峰。
@@ -75,6 +76,15 @@ int m_nCount;
 bool m_bIsVisible;
 QString m_strTitle;
 QWidget* m_pParent;
+```
+
+```cpp
+struct NoteData
+{
+    bool bPinned = false;
+    int nWindowWidth = 384;
+    QString strTitle;
+};
 ```
 
 ### 5. 注释规则【强制】
@@ -176,6 +186,7 @@ connect(this, &MainWindow::sigSaveRequested, this, &MainWindow::onSaveRequested)
 ### 1. 通用检查
 
 - 是否符合缩进、括号、空格、命名规则。
+- 结构体字段是否误用了类成员风格的 `m_` 前缀。
 - 是否存在未使用变量、无效包含、死代码。
 - 是否有重复逻辑、超长函数、过深嵌套。
 - 是否有魔法数字、硬编码路径、硬编码字符串。
